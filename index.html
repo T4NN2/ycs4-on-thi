@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YCS4 — Công cụ Ôn thi Kết thúc Học phần (RHM - ĐH Phenikaa)</title>
+  <meta name="description" content="Hệ thống ôn tập kết thúc học phần YCS4 (Sinh lý bệnh, Hóa sinh lâm sàng, Dược lý, Bệnh học & Giải phẫu bệnh) dành cho sinh viên Răng Hàm Mặt - Đại học Phenikaa." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23ffffff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ycs4_theme_v1');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#app-main" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-btn" id="brand-home-btn" aria-label="Về trang Tổng quan YCS4">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/>
+              <path d="M12 11v6M9 14h6"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">YCS4 <span class="brand-badge">RHM · Phenikaa</span></span>
+            <span class="brand-subtitle">Công cụ Ôn thi Kết thúc Học phần</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng học phần">
+        <button type="button" class="nav-tab is-active" data-view="dashboard" id="nav-dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+          </svg>
+          <span>Tổng quan</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="study" id="nav-study">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Đề cương</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="flashcards" id="nav-flashcards">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="16" height="13" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2"/>
+          </svg>
+          <span>Flashcards</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="practice" id="nav-practice">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Trắc nghiệm</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="exam" id="nav-exam">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/>
+          </svg>
+          <span>Thi thử</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="mistakes" id="nav-mistakes">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          </svg>
+          <span>Câu sai</span>
+          <span class="nav-badge" id="nav-mistake-badge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger-btn" id="open-search-btn" aria-label="Tìm kiếm toàn học phần (Cmd/Ctrl + K)" title="Tìm kiếm toàn học phần (⌘K / Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="search-trigger-label">Tìm kiếm...</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+
+        <a
+          href="https://drive.google.com/drive/folders/1sYW-DbtcJARX3aT5vOegoEIXF5xtFukt"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-action-btn drive-folder-btn"
+          title="Mở thư mục tài liệu gốc trên Google Drive"
+          aria-label="Mở thư mục tài liệu gốc trên Google Drive"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            <path d="M12 11v6"/><path d="m9 14 3-3 3 3"/>
+          </svg>
+          <span class="drive-btn-label">Drive gốc</span>
+        </a>
+
+        <button type="button" class="icon-action-btn" id="theme-toggle-btn" aria-label="Chuyển giao diện Sáng / Tối" title="Chuyển giao diện Sáng / Tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Container -->
+  <main class="app-main" id="app-main" tabindex="-1">
+    <div class="loading-shell">
+      <p>Đang tải học liệu YCS4...</p>
+    </div>
+  </main>
+
+  <!-- Hidden File Input for Progress Restore -->
+  <input type="file" id="import-progress-input" accept=".json,application/json" hidden />
+
+  <!-- Instant Global Search Modal (Cmd/Ctrl + K) -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="search-modal-panel">
+      <div class="search-modal-header">
+        <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <h2 id="search-modal-title" class="sr-only">Tìm kiếm toàn học phần YCS4</h2>
+        <input
+          type="search"
+          id="global-search-input"
+          class="global-search-input"
+          placeholder="Tìm bệnh lý, cơ chế, thuốc, ngưỡng xét nghiệm, câu hỏi (VD: morphine, HbA1c, Reed-Sternberg)..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="modal-close-kbd" id="close-search-btn" aria-label="Đóng tìm kiếm">ESC</button>
+      </div>
+      <div class="search-filter-bar" id="search-type-filters">
+        <button type="button" class="search-chip is-active" data-stype="all">Tất cả</button>
+        <button type="button" class="search-chip" data-stype="lesson">Đề cương &amp; Bảng</button>
+        <button type="button" class="search-chip" data-stype="pearl">Trọng tâm lâm sàng</button>
+        <button type="button" class="search-chip" data-stype="flashcard">Flashcards</button>
+        <button type="button" class="search-chip" data-stype="question">Trắc nghiệm</button>
+      </div>
+      <div class="search-results-container" id="global-search-results"></div>
+      <div class="search-modal-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Di chuyển</span>
+        <span><kbd>Enter</kbd> Mở ngay</span>
+        <span><kbd>Esc</kbd> Đóng</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="confirm-modal-panel">
+      <h3 class="confirm-modal-title" id="confirm-modal-title">Xác nhận</h3>
+      <p class="confirm-modal-message" id="confirm-modal-message"></p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-modal-cancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="confirm-modal-ok">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Data Scripts (Strict Contract Order) -->
+  <script src="data/slb.js"></script>
+  <script src="data/hsls.js"></script>
+  <script src="data/duocly.js"></script>
+  <script src="data/gpb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
